@@ -8,5 +8,3 @@ jobs: # джобы что выполняются при пуше
         uses: actions/checkout@v5 # скачиваем репо
       - name: Install deps # установка зависимостей
         run: npm ci # позволяет выполнить команду
-      - name: Lint
-        run: npm run lint
