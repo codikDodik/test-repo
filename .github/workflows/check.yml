@@ -11,10 +11,17 @@ jobs: # джобы что выполняются при пуше
       - name: Lint
         run: npm run lint
   test:
+    needs: [lint]
+    strategy:
+      matrix: # позволяет выполнять экшн с теми же параметрами
+        version: [14, 16, 18]
     runs-on: ubuntu-latest # указываем на чем она будет запускаться
     steps: 
       - name: Checkout
         uses: actions/checkout@v5 # скачиваем репо
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.version }} # вставляем матричные версии
       - name: Install deps # установка зависимостей
         run: npm ci # позволяет выполнить команду
       - name: Test
